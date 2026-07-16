@@ -119,6 +119,13 @@ function runNodeMode() {
 // ----------------------------------------------------------------------------
 let backendReady = false;
 function startBackend() {
+  if (!hasBackend) {
+    warn(
+      `No backend found at ${path.relative(CWD, backendEntry)} — serving the frontend only. ` +
+        `Set Backend Directory / Backend Entry File to where your server code lives to enable it.`
+    );
+    return;
+  }
   log(`Starting backend: ${path.relative(CWD, backendEntry)} on 127.0.0.1:${BACKEND_PORT}`);
   const child = spawn(process.execPath, [BACKEND_FILE], {
     cwd: backendAbsDir,
